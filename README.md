@@ -1,15 +1,15 @@
-# Fundamental 2D
+# Tessarokx 2D
 
 A small library for faster SDL2 initialization and optional RmlUi and Dear ImGui setup.
 
 ## SDL2
 
-Include `F2D.hpp`, then initialize SDL2, SDL window, and SDL renderer:
+Include `T2D.hpp`, then initialize SDL2, SDL window, and SDL renderer:
 
 ```cpp
-#include "F2D.hpp"
+#include "T2D.hpp"
 
-int error = F2D::Init("My application", 1280, 720);
+int error = T2D::Init("My application", 1280, 720);
 if (error != 0)
 {
     return error;
@@ -17,28 +17,28 @@ if (error != 0)
 
 // Application loop
 
-F2D::Shutdown();
+T2D::Shutdown();
 ```
 
-`F2D::Init()` returns `0` on success. It returns `1` when SDL initialization fails,
+`T2D::Init()` returns `0` on success. It returns `1` when SDL initialization fails,
 `2` when window creation fails, and `3` when renderer creation fails.
 
-The initialized SDL objects are available through `F2D::window` and
-`F2D::renderer`.
+The initialized SDL objects are available through `T2D::window` and
+`T2D::renderer`.
 
 ## RmlUi
 
-Use `F2DRmlUI.hpp` to initialize RmlUi with an SDL2 window. It sets the RmlUi
+Use `T2DRmlUI.hpp` to initialize RmlUi with an SDL2 window. It sets the RmlUi
 system and OpenGL 3 render interfaces, creates the main context, loads a font,
 and opens an RML document:
 
 ```cpp
-#include "F2DRmlUI.hpp"
+#include "T2DRmlUI.hpp"
 
-int error = F2DRmlUI::InitRml(
+int error = T2DRmlUI::InitRml(
     "assets/ui/main.rml",
     "assets/fonts/default.ttf",
-    F2D::window);
+    T2D::window);
 
 if (error != 0)
 {
@@ -52,31 +52,31 @@ if (error != 0)
 - `1` if RmlUi initialization fails.
 - `2` if the RML document cannot be loaded.
 
-The active RmlUi objects are available through `F2DRmlUI::context`,
-`F2DRmlUI::document`, `F2DRmlUI::system_interface`, and
-`F2DRmlUI::render_interface`.
+The active RmlUi objects are available through `T2DRmlUI::context`,
+`T2DRmlUI::document`, `T2DRmlUI::system_interface`, and
+`T2DRmlUI::render_interface`.
 
-Call `F2DRmlUI::shutdown()` before shutting down SDL2 to destroy the document
+Call `T2DRmlUI::shutdown()` before shutting down SDL2 to destroy the document
 and context and release RmlUi.
 
 ```cpp
-F2DRmlUI::shutdown();
-F2D::Shutdown();
+T2DRmlUI::shutdown();
+T2D::Shutdown();
 ```
 
 ## Dear ImGui
 
-Use `F2DImGui.hpp` to create an ImGui context and initialize its SDL2 and
+Use `T2DImGui.hpp` to create an ImGui context and initialize its SDL2 and
 SDL renderer backends:
 
 ```cpp
-#include "F2DImGui.hpp"
+#include "T2DImGui.hpp"
 
 const int style = 0; // 0: Dark, 1: Light, 2: Classic
 const char *font = "assets/fonts/default.ttf";
 const float fontSize = 16.0f;
 
-int error = F2DImGui::InitImGui(
+int error = T2DImGui::InitImGui(
     &style,
     font,
     &fontSize,
@@ -99,13 +99,13 @@ if (error != 0)
 - `5` if the SDL renderer ImGui backend cannot be initialized.
 
 The style is selected with `0` for dark, `1` for light, or `2` for classic.
-The selected ImGui font and I/O objects are available through `F2D::io` and
-`F2D::font`.
+The selected ImGui font and I/O objects are available through `T2D::io` and
+`T2D::font`.
 
-Call `F2DImGui::Shutdown()` after the SDL2 application loop and before
-`F2D::Shutdown()`:
+Call `T2DImGui::Shutdown()` after the SDL2 application loop and before
+`T2D::Shutdown()`:
 
 ```cpp
-F2DImGui::Shutdown();
-F2D::Shutdown();
+T2DImGui::Shutdown();
+T2D::Shutdown();
 ```

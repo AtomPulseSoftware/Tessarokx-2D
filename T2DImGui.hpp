@@ -4,7 +4,7 @@
 
 #include <sdl2/SDL.h>
 
-class F2DImGui
+class T2DImGui
 {
 public:
 	static int InitImGui(const int *style,

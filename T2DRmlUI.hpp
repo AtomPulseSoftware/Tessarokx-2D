@@ -4,7 +4,7 @@
 
 #include <sdl2/SDL.h>
 
-class F2DRmlUI
+class T2DRmlUI
 {
 public:
     inline static RenderInterface_GL3 render_interface;

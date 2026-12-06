@@ -1,6 +1,6 @@
 #include <sdl2/SDL.h>
 
-class F2D
+class T2D
 {
 public:
     inline static SDL_Window *window;
